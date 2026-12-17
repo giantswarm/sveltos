@@ -625,7 +625,7 @@ techsupportController:
       registry: ""
       # -- Docker image repository
       repository: projectsveltos/techsupport
-      tag: v1.16.0
+      tag: v1.18.0
       digest: sha256:4e12d6454ace72f6e76d3819077eddb29f8064f62b30f3a15b6719b2b1fe5e03
     # @schema skipProperties:true;additionalProperties:true
     # -- Resource requests and limits
