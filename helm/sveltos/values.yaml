@@ -576,7 +576,7 @@ shardController:
       registry: ""
       # -- Docker image repository
       repository: projectsveltos/shard-controller
-      tag: v1.16.0
+      tag: v1.18.0
       digest: sha256:7d31160f4aefe1e0892619656fe36b7921bf29069697574d2575d7874e43a095
     # @schema skipProperties:true;additionalProperties:true
     # -- Resource requests and limits
