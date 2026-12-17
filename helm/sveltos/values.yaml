@@ -508,7 +508,7 @@ scManager:
       registry: ""
       # -- Docker image repository
       repository: projectsveltos/sveltoscluster-manager
-      tag: v1.16.0
+      tag: v1.18.0
       digest: sha256:12b498869a164026f1ad02aa0d9c47dbeb25e60f1e55f4d5b3bb1a16607ec33a
     # @schema skipProperties:true;additionalProperties:true
     # -- Resource requests and limits
