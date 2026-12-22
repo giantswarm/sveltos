@@ -2,7 +2,7 @@ apiVersion: apiextensions.k8s.io/v1
 kind: CustomResourceDefinition
 metadata:
     annotations:
-        controller-gen.kubebuilder.io/version: v0.22.0
+        controller-gen.kubebuilder.io/version: v0.23.0
     name: clustersummaries.config.projectsveltos.io
 spec:
     group: config.projectsveltos.io
@@ -18,6 +18,10 @@ spec:
               jsonPath: .metadata.creationTimestamp
               name: Age
               type: date
+            - description: Features with changes not deployed because reconciliation is suspended
+              jsonPath: .status.pendingFeatures[*].featureID
+              name: Pending
+              type: string
             - description: Indicates whether HelmCharts are all provisioned
               jsonPath: .status.featureSummaries[?(@.featureID=="Helm")].status
               name: HelmCharts
@@ -265,6 +269,52 @@ spec:
                                             `ExtraLabels`, the value from `ExtraLabels` will override the existing value.
                                             (Deprecated use Patches instead)
                                         type: object
+                                    healthMonitoring:
+                                        description: |-
+                                            HealthMonitoring, when enabled, continuously monitors the health of the resources
+                                            this profile deploys in each matching cluster. Unlike ValidateHealths, which are
+                                            evaluated once during deployment, these checks run for as long as the profile
+                                            is deployed. Results are available as HealthCheckReports.
+                                        properties:
+                                            defaultChecks:
+                                                default: true
+                                                description: |-
+                                                    DefaultChecks, when true (default), monitors the Deployments, StatefulSets, DaemonSets,
+                                                    Jobs and PersistentVolumeClaims deployed by this profile (raw resources and Helm charts).
+                                                    Set it to false to monitor only the HealthChecks listed in HealthChecks.
+                                                type: boolean
+                                            enabled:
+                                                description: |-
+                                                    Enabled turns health monitoring on for the resources deployed by this profile.
+                                                    When true, Sveltos creates a HealthCheck and a ClusterHealthCheck for each
+                                                    matching cluster once the profile is provisioned there, and removes them
+                                                    when monitoring is disabled or the cluster does not match anymore.
+                                                type: boolean
+                                            healthChecks:
+                                                description: |-
+                                                    HealthChecks is a list of names of HealthCheck instances to monitor in addition
+                                                    to the default checks. Those are deployed as they are: selecting only the
+                                                    resources deployed by this profile is up to the HealthCheck.
+
+                                                    Only a ClusterProfile can set it. It is ignored for a (namespaced) Profile, which gets the
+                                                    default checks only. A HealthCheck is a cluster-scoped resource referenced by name, and the
+                                                    report it produces is shared by every profile that references it on a given cluster, with
+                                                    no filtering by namespace. Allowing a Profile to reference one would let a tenant name
+                                                    a HealthCheck it does not own, and learn about resources outside its namespace through
+                                                    the shared report. The default checks are safe for a Profile: they select only the
+                                                    resources that profile deployed.
+                                                items:
+                                                    type: string
+                                                type: array
+                                                x-kubernetes-list-type: set
+                                        required:
+                                            - enabled
+                                        type: object
+                                        x-kubernetes-validations:
+                                            - message: healthChecks can only be set when enabled is true
+                                              rule: self.enabled || !has(self.healthChecks) || size(self.healthChecks) == 0
+                                            - message: 'defaultChecks cannot be false when healthChecks is empty: there would be nothing to monitor'
+                                              rule: '!self.enabled || !has(self.defaultChecks) || self.defaultChecks || (has(self.healthChecks) && size(self.healthChecks) > 0)'
                                     helmCharts:
                                         description: Helm charts is a list of helm charts that need to be deployed
                                         items:
@@ -339,6 +389,21 @@ spec:
                                                                         disable hooks on install
                                                                         Default to false
                                                                     type: boolean
+                                                                existingCRDs:
+                                                                    default: Fail
+                                                                    description: |-
+                                                                        ExistingCRDs controls what happens when a CRD in the chart's crds/ directory (subcharts
+                                                                        included) already exists in the cluster with a different definition. CRDs not yet in the
+                                                                        cluster are always created. Ignored when SkipCRDs is true.
+                                                                        Fail fails the installation and reports the CRDs that differ. No CRD is created or changed.
+                                                                        Skip leaves the existing CRD as it is, logs it and carries on with the rest of the chart.
+                                                                        Overwrite applies the CRD of the chart over the existing one.
+                                                                        Default to Fail
+                                                                    enum:
+                                                                        - Skip
+                                                                        - Fail
+                                                                        - Overwrite
+                                                                    type: string
                                                                 recoverAfterConsecutiveFailures:
                                                                     default: 5
                                                                     description: |-
@@ -621,6 +686,9 @@ spec:
                                                         Assuming there is a Flux GitRepository named 'flux-system' in the 'flux-system' namespace
                                                         syncing 'https://github.com/projectsveltos/helm-charts.git/', and the Helm charts are
                                                         located in the 'charts/projectsveltos' directory of that repository.
+
+                                                        When the HelmChart is part of a Profile, <flux source namespace> is always set to the
+                                                        Profile namespace, whatever value is specified.
                                                     minLength: 1
                                                     type: string
                                                 signatureVerification:
@@ -2362,6 +2430,67 @@ spec:
                                             items:
                                                 type: string
                                             type: array
+                                        driftHistory:
+                                            description: |-
+                                                DriftHistory records the configuration drifts detected on the resources this feature
+                                                deployed. Only set when SyncMode is ContinuousWithDriftDetection. It is kept after a
+                                                drift has been corrected by a redeploy, and every new drift is added to it.
+                                            properties:
+                                                lastDetectedTime:
+                                                    description: |-
+                                                        LastDetectedTime is when the most recent drift was detected. When the component that
+                                                        detected it did not report a time, it is the time the drift was collected.
+                                                    format: date-time
+                                                    type: string
+                                                resources:
+                                                    description: |-
+                                                        Resources lists the resources that drifted, the most recently drifted first. A resource
+                                                        that drifts again is listed once, with the time of its latest drift. When more than
+                                                        MaxDriftedResources resources drifted, the oldest ones are dropped. Empty when the
+                                                        component that detected the drift did not report which resources changed.
+                                                    items:
+                                                        description: DriftedResourceRef identifies a resource that drifted.
+                                                        properties:
+                                                            detectedTime:
+                                                                description: DetectedTime is when the latest drift of this resource was detected.
+                                                                format: date-time
+                                                                type: string
+                                                            group:
+                                                                description: Group of the resource.
+                                                                type: string
+                                                            helmReleaseName:
+                                                                description: |-
+                                                                    HelmReleaseName is the name of the Helm release that deployed the resource.
+                                                                    Only set for the Helm feature.
+                                                                type: string
+                                                            helmReleaseNamespace:
+                                                                description: |-
+                                                                    HelmReleaseNamespace is the namespace of the Helm release that deployed the resource.
+                                                                    Only set for the Helm feature.
+                                                                type: string
+                                                            kind:
+                                                                description: Kind of the resource.
+                                                                type: string
+                                                            name:
+                                                                description: Name of the resource.
+                                                                type: string
+                                                            namespace:
+                                                                description: Namespace of the resource. Empty for cluster scoped resources.
+                                                                type: string
+                                                        required:
+                                                            - detectedTime
+                                                            - kind
+                                                            - name
+                                                        type: object
+                                                    type: array
+                                                truncated:
+                                                    description: |-
+                                                        Truncated is true when the most recent drift involved more resources than the component
+                                                        that detected it could report, so some of the resources that drifted are not listed.
+                                                    type: boolean
+                                            required:
+                                                - lastDetectedTime
+                                            type: object
                                         failureMessage:
                                             description: FailureMessage provides more information about the error.
                                             type: string
@@ -2385,6 +2514,50 @@ spec:
                                             description: LastAppliedTime is the time feature was last reconciled
                                             format: date-time
                                             type: string
+                                        referenceHashes:
+                                            description: |-
+                                                ReferenceHashes records, for each resource the feature configuration depends on (referenced
+                                                ConfigMaps, Secrets and sources, templateResourceRefs), a short hash of its content at the time
+                                                Hash was computed. Comparing it with the current content tells which resource changed when the
+                                                feature has changes not deployed yet (see ClusterSummary Status.PendingFeatures).
+                                                It always describes the configuration Hash was computed from. Not used by the Helm feature:
+                                                HelmReleaseSummaries already records the same information.
+                                            items:
+                                                description: ReferenceHash is a short hash of the content of a resource a feature depends on.
+                                                properties:
+                                                    hash:
+                                                        description: Hash is a short hash of the content of the resource
+                                                        type: string
+                                                    kind:
+                                                        description: Kind of the resource
+                                                        type: string
+                                                    name:
+                                                        description: Name of the resource
+                                                        type: string
+                                                    namespace:
+                                                        description: Namespace of the resource. Empty for cluster scoped resources.
+                                                        type: string
+                                                    source:
+                                                        description: Source tells where the resource is referenced from
+                                                        enum:
+                                                            - PolicyRef
+                                                            - KustomizationRef
+                                                            - TemplateResourceRef
+                                                        type: string
+                                                required:
+                                                    - hash
+                                                    - kind
+                                                    - name
+                                                    - source
+                                                type: object
+                                            type: array
+                                            x-kubernetes-list-type: atomic
+                                        referencesRecorded:
+                                            description: |-
+                                                ReferencesRecorded is true when ReferenceHashes was recorded together with Hash. An empty
+                                                ReferenceHashes then means the feature depends on no resource. It is false for a feature last
+                                                deployed by a version that did not record ReferenceHashes.
+                                            type: boolean
                                         resourceSummaryDeployed:
                                             description: |-
                                                 ResourceSummaryDeployed tracks whether a ResourceSummary was deployed
@@ -2416,6 +2589,15 @@ spec:
                                     directly managed by ClusterProfile.
                                 items:
                                     properties:
+                                        appliedContentHash:
+                                            description: |-
+                                                AppliedContentHash is, in pull mode, the hash of what sveltos-applier last confirmed as applied
+                                                for this chart: the rendered resources plus the settings that change how they are applied.
+                                                While it matches the hash of the chart about to be applied, and drift-detection has not
+                                                reported the chart, sveltos-applier is told not to apply it again.
+                                                Not set in push mode.
+                                            format: byte
+                                            type: string
                                         chartName:
                                             description: |-
                                                 ChartName, RepositoryName, RepoURL, and ChartVersion mirror the fully resolved
@@ -2485,6 +2667,14 @@ spec:
                                             type: string
                                         repositoryName:
                                             type: string
+                                        stagedContentHash:
+                                            description: |-
+                                                StagedContentHash is, in pull mode, the hash of what has been staged for sveltos-applier and
+                                                is not yet confirmed as applied. It becomes AppliedContentHash once sveltos-applier reports
+                                                success. While set, the chart is never skipped, so a failed apply is retried.
+                                                Not set in push mode.
+                                            format: byte
+                                            type: string
                                         status:
                                             description: |-
                                                 Status indicates whether ClusterSummary can manage the helm
@@ -2504,6 +2694,15 @@ spec:
                                     type: object
                                 type: array
                                 x-kubernetes-list-type: atomic
+                            lastHandledRequest:
+                                description: |-
+                                    LastHandledRequest is the value of the profile.projectsveltos.io/request annotation
+                                    the ClusterSummary had the last time it was reconciled with all its features deployed and in sync
+                                    with the current configuration (spec and content of the referenced resources).
+                                    A client changes what is deployed, then sets a new value for the annotation on the
+                                    Profile/ClusterProfile: once LastHandledRequest is equal to that value, FeatureSummaries
+                                    describes the outcome of the change.
+                                type: string
                             nextReconcileTime:
                                 description: |-
                                     NextReconcileTime is the earliest time when this resource should be reconciled again.
@@ -2511,6 +2710,84 @@ spec:
                                     If not set, reconciliations will happen as usual.
                                 format: date-time
                                 type: string
+                            pendingFeatures:
+                                description: |-
+                                    PendingFeatures lists the features whose desired configuration differs from what is currently
+                                    deployed. It is only populated while reconciliation is suspended (for instance because the
+                                    cluster is paused): in that state nothing is deployed, so this tells which features will be
+                                    redeployed once reconciliation resumes. It is evaluated each time the ClusterSummary is
+                                    reconciled while suspended, so it reflects the state at that moment. Cleared when reconciliation
+                                    resumes.
+                                items:
+                                    description: PendingFeature describes a feature with changes that are not deployed yet.
+                                    properties:
+                                        featureID:
+                                            description: FeatureID is an identifier of the feature with pending changes
+                                            enum:
+                                                - Resources
+                                                - Helm
+                                                - Kustomize
+                                            type: string
+                                        items:
+                                            description: |-
+                                                Items lists what changed in the feature configuration, when it can be established.
+                                                For raw YAML and Kustomize a referenced resource is reported as a whole: which part of it
+                                                changed is not reported. Changes that cannot be attributed to an item (the profile settings,
+                                                or content fetched from a remote URL) are not listed.
+                                            items:
+                                                description: PendingItem describes one change not deployed yet.
+                                                properties:
+                                                    change:
+                                                        description: Change is what happened to the item
+                                                        enum:
+                                                            - Added
+                                                            - Removed
+                                                            - Changed
+                                                        type: string
+                                                    detail:
+                                                        description: Detail provides more information, for instance what changed in a HelmChart
+                                                        type: string
+                                                    kind:
+                                                        description: 'Kind of the item: the kind of the referenced resource, or HelmChart'
+                                                        type: string
+                                                    name:
+                                                        description: Name of the item. For a HelmChart it is the release name.
+                                                        type: string
+                                                    namespace:
+                                                        description: Namespace of the item. For a HelmChart it is the release namespace.
+                                                        type: string
+                                                required:
+                                                    - change
+                                                    - kind
+                                                    - name
+                                                type: object
+                                            type: array
+                                            x-kubernetes-list-type: atomic
+                                        itemsTruncated:
+                                            description: ItemsTruncated is true when more than MaxPendingItems items changed, so Items is not complete.
+                                            type: boolean
+                                        message:
+                                            description: |-
+                                                Message provides more information. Set when Reason is EvaluationFailed, or when Items does not
+                                                tell the whole story (for instance Items is empty because what changed cannot be attributed
+                                                to a referenced resource).
+                                            type: string
+                                        reason:
+                                            description: Reason is why the feature has pending changes
+                                            enum:
+                                                - ConfigurationChanged
+                                                - NotDeployed
+                                                - PendingRemoval
+                                                - EvaluationFailed
+                                            type: string
+                                    required:
+                                        - featureID
+                                        - reason
+                                    type: object
+                                type: array
+                                x-kubernetes-list-map-keys:
+                                    - featureID
+                                x-kubernetes-list-type: map
                             reconciliationSuspended:
                                 description: |-
                                     ReconciliationSuspended indicates whether the reconciliation loop for this
