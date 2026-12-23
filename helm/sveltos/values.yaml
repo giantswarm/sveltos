@@ -1,5 +1,5 @@
 global:
-  registry: gsoci.azurecr.io/giantswarm
+  registry: docker.io
   useDigest: false
   capiOnboardAnnotation: ""
   imagePullSecrets: []
@@ -34,8 +34,13 @@ accessManager:
       registry: ""
       # -- Docker image repository
       repository: projectsveltos/access-manager
+<<<<<<< HEAD
       tag: v1.18.0
       digest: sha256:3518240977ab0ec695e28236cb13bc055591da8dc5f641fce3697a25863fa0fb
+=======
+      tag: v1.19.0
+      digest: sha256:c01f30e8cebbacddc8e26a3ba55e56fe04a56ed14a53f22d57d8d120255d3d56
+>>>>>>> f1f8c52f259c2dd969b5e43e30dd6e8e48247c73
     # @schema skipProperties:true;additionalProperties:true
     # -- Resource requests and limits
     resources:
@@ -67,7 +72,11 @@ addonController:
       # -- Docker image repository
       repository: projectsveltos/addon-controller
       tag: v1.19.1
+<<<<<<< HEAD
       digest: sha256:6af46fa4a2c7b26cbb947e98cb59033573804a85905a3d015cd260a423928f47
+=======
+      digest: sha256:b9a43860a34054fd45359a7619017a5a0d40f96977efbd8b05d9cf124c498a1a
+>>>>>>> f1f8c52f259c2dd969b5e43e30dd6e8e48247c73
     # @schema skipProperties:true;additionalProperties:true
     # -- Resource requests and limits
     resources:
@@ -83,14 +92,14 @@ addonController:
       - --report-mode=0
       - --shard-key=
       - --v=5
-      - --version=v1.16.0
+      - --version=v1.19.0
     extraArgs: {}
     argsAgentMgmtCluster:
       - --diagnostics-address=:8443
       - --report-mode=0
       - --shard-key=
       - --v=5
-      - --version=v1.16.0
+      - --version=v1.19.0
       - --agent-in-mgmt-cluster=true
     extraArgsAgentMgmtCluster: {}
     extraEnv: []
@@ -110,7 +119,11 @@ addonController:
       # -- Docker image repository
       repository: projectsveltos/addon-controller
       tag: v1.19.1
+<<<<<<< HEAD
       digest: sha256:6af46fa4a2c7b26cbb947e98cb59033573804a85905a3d015cd260a423928f47
+=======
+      digest: sha256:b9a43860a34054fd45359a7619017a5a0d40f96977efbd8b05d9cf124c498a1a
+>>>>>>> f1f8c52f259c2dd969b5e43e30dd6e8e48247c73
     # @schema skipProperties:true;additionalProperties:true
     # -- Resource requests and limits
     resources:
@@ -152,6 +165,9 @@ addonController:
   tolerations: []
   serviceAccount:
     annotations: {}
+  rbac:
+    # -- Set to false to drop the impersonate verb from the addon-controller ClusterRole. The addon-controller impersonates a ServiceAccount only when deploying to the management cluster a ClusterProfile or Profile carrying the projectsveltos.io/serviceaccount-name and projectsveltos.io/serviceaccount-namespace labels (multi-tenancy). Keep it true if those labels are used.
+    impersonate: true
   type: ClusterIP
   roleExtra:
     # @schema type:[array, null];item:object
@@ -193,14 +209,14 @@ classifierManager:
       - --report-mode=0
       - --shard-key=
       - --v=5
-      - --version=v1.16.0
+      - --version=v1.19.0
     extraArgs: {}
     argsAgentMgmtCluster:
       - --diagnostics-address=:8443
       - --report-mode=0
       - --shard-key=
       - --v=5
-      - --version=v1.16.0
+      - --version=v1.19.0
       - --agent-in-mgmt-cluster=true
     extraArgsAgentMgmtCluster: {}
     extraEnv: []
@@ -219,8 +235,13 @@ classifierManager:
       registry: ""
       # -- Docker image repository
       repository: projectsveltos/classifier
+<<<<<<< HEAD
       tag: v1.18.1
       digest: sha256:b738da42f6c405d324cfbeef5d3e20229466fcc4eb9de2a45606f4ca12675244
+=======
+      tag: v1.19.0
+      digest: sha256:a1b48a507a9e0a565257df7c256b769e1c026a5d7e62980ea6dcda2dae122344
+>>>>>>> f1f8c52f259c2dd969b5e43e30dd6e8e48247c73
     # @schema skipProperties:true;additionalProperties:true
     # -- Resource requests and limits
     resources:
@@ -264,7 +285,11 @@ clusterInventory:
       # -- Docker image repository
       repository: projectsveltos/clusterinventory-controller
       tag: v1.19.0
+<<<<<<< HEAD
       digest: sha256:f350bf99347958db8e9f462946b231d867c762168d14c4f68693dbf90db75299
+=======
+      digest: sha256:9fc62940308f37c63551b90848cc85b0143b743b015b20fe7de1d26368346936
+>>>>>>> f1f8c52f259c2dd969b5e43e30dd6e8e48247c73
     imagePullPolicy: IfNotPresent
     # @schema skipProperties:true;additionalProperties:true
     # -- Resource requests and limits
@@ -299,13 +324,13 @@ eventManager:
       - --diagnostics-address=:8443
       - --shard-key=
       - --v=5
-      - --version=v1.16.0
+      - --version=v1.19.0
     extraArgs: {}
     argsAgentMgmtCluster:
       - --diagnostics-address=:8443
       - --shard-key=
       - --v=5
-      - --version=v1.16.0
+      - --version=v1.19.0
       - --agent-in-mgmt-cluster=true
     extraArgsAgentMgmtCluster: {}
     extraEnv: []
@@ -324,8 +349,13 @@ eventManager:
       registry: ""
       # -- Docker image repository
       repository: projectsveltos/event-manager
+<<<<<<< HEAD
       tag: v1.18.0
       digest: sha256:f5a52803beba14b4781c0e4d6213b41ec81b56f2d7e034df5e29ebed0fa33308
+=======
+      tag: v1.19.0
+      digest: sha256:f7a6792ee28b4f326c25c2e7ef28fd4166059475e31f8d45d90cc7592d8e6ab1
+>>>>>>> f1f8c52f259c2dd969b5e43e30dd6e8e48247c73
     # @schema skipProperties:true;additionalProperties:true
     # -- Resource requests and limits
     resources:
@@ -350,6 +380,9 @@ eventManager:
   tolerations: []
   serviceAccount:
     annotations: {}
+  rbac:
+    # -- Set to false to drop the impersonate verb on serviceaccounts from the event-manager ClusterRole. The event-manager impersonates a ServiceAccount only to read the resources referenced by an EventTrigger carrying the projectsveltos.io/serviceaccount-name and projectsveltos.io/serviceaccount-namespace labels (multi-tenancy). Keep it true if those labels are used.
+    impersonate: true
   type: ClusterIP
   serviceMonitor:
     additionalLabels: {}
@@ -363,13 +396,13 @@ hcManager:
       - --diagnostics-address=:8443
       - --shard-key=
       - --v=5
-      - --version=v1.16.0
+      - --version=v1.19.0
     extraArgs: {}
     argsAgentMgmtCluster:
       - --diagnostics-address=:8443
       - --shard-key=
       - --v=5
-      - --version=v1.16.0
+      - --version=v1.19.0
       - --agent-in-mgmt-cluster=true
     extraArgsAgentMgmtCluster: {}
     extraEnv: []
@@ -388,8 +421,13 @@ hcManager:
       registry: ""
       # -- Docker image repository
       repository: projectsveltos/healthcheck-manager
+<<<<<<< HEAD
       tag: v1.18.0
       digest: sha256:564304068dd7b2c176df65915d35081fa6e1c92a7c47ab5483e29071aaacbf68
+=======
+      tag: v1.19.0
+      digest: sha256:dfbf71e75995fd11794e63ad0e455c849d70aced1392062da69598b86f2f5c8e
+>>>>>>> f1f8c52f259c2dd969b5e43e30dd6e8e48247c73
     # @schema skipProperties:true;additionalProperties:true
     # -- Resource requests and limits
     resources:
@@ -434,8 +472,13 @@ crdManagerJob:
       registry: ""
       # -- Docker image repository
       repository: projectsveltos/crd-manager
+<<<<<<< HEAD
       tag: v1.18.0
       digest: sha256:b723bd22df0b1152a23a160e6c321eae9aa51cfd8a7d6de84d93b2b115219117
+=======
+      tag: v1.19.0
+      digest: sha256:2f84a73c9cb4c4d834f910f12791c46c4d3033614591b651430d2d7649ba8859
+>>>>>>> f1f8c52f259c2dd969b5e43e30dd6e8e48247c73
     imagePullPolicy: IfNotPresent
     nodeSelector: {}
     tolerations: []
@@ -450,6 +493,12 @@ registerMgmtCluster:
     annotations: {}
 registerMgmtClusterJob:
   backoffLimit: 4
+  cleanup:
+    # -- Run a pre-delete hook Job, with the register-mgmt-cluster image, that deletes the default Classifier and waits for classifier-manager to release it. Helm does not own that Classifier: once classifier-manager is uninstalled nothing removes its finalizer, and deleting the Classifier CRD never completes.
+    enabled: true
+    # @schema type:string
+    # -- How long the pre-delete hook waits for classifier-manager to release the default Classifier before removing its finalizer. Keep it below the Helm uninstall timeout.
+    timeout: 2m
   registerMgmtCluster:
     args:
       - --labels=
@@ -471,8 +520,13 @@ registerMgmtClusterJob:
       registry: ""
       # -- Docker image repository
       repository: projectsveltos/register-mgmt-cluster
+<<<<<<< HEAD
       tag: v1.18.0
       digest: sha256:3d7639cd680f7715627f77a8cb993652b3c710f96228f9c09532ef8d09a94ba8
+=======
+      tag: v1.19.0
+      digest: sha256:07824741e3fc0bb712bbaabc11e13fbd8cd0888935cac0905555419b20dab72f
+>>>>>>> f1f8c52f259c2dd969b5e43e30dd6e8e48247c73
     imagePullPolicy: IfNotPresent
     nodeSelector: {}
     tolerations: []
@@ -508,8 +562,13 @@ scManager:
       registry: ""
       # -- Docker image repository
       repository: projectsveltos/sveltoscluster-manager
+<<<<<<< HEAD
       tag: v1.18.0
       digest: sha256:12b498869a164026f1ad02aa0d9c47dbeb25e60f1e55f4d5b3bb1a16607ec33a
+=======
+      tag: v1.19.0
+      digest: sha256:3fcb2af7dbd7af03bd77854dfae5a9f17111b3d272f306e0ebcd3682d6ae94cb
+>>>>>>> f1f8c52f259c2dd969b5e43e30dd6e8e48247c73
     # @schema skipProperties:true;additionalProperties:true
     # -- Resource requests and limits
     resources:
@@ -576,8 +635,13 @@ shardController:
       registry: ""
       # -- Docker image repository
       repository: projectsveltos/shard-controller
+<<<<<<< HEAD
       tag: v1.18.0
       digest: sha256:7d31160f4aefe1e0892619656fe36b7921bf29069697574d2575d7874e43a095
+=======
+      tag: v1.19.0
+      digest: sha256:9f98835d9b4a9da15211a49ef214414f98fd52091792906a04403902d1b7b593
+>>>>>>> f1f8c52f259c2dd969b5e43e30dd6e8e48247c73
     # @schema skipProperties:true;additionalProperties:true
     # -- Resource requests and limits
     resources:
@@ -625,8 +689,13 @@ techsupportController:
       registry: ""
       # -- Docker image repository
       repository: projectsveltos/techsupport
+<<<<<<< HEAD
       tag: v1.18.0
       digest: sha256:4e12d6454ace72f6e76d3819077eddb29f8064f62b30f3a15b6719b2b1fe5e03
+=======
+      tag: v1.19.0
+      digest: sha256:f584caf794fec4fb67ba0fca38f94520253ff52dc8991950d3d8c0c3efdd596a
+>>>>>>> f1f8c52f259c2dd969b5e43e30dd6e8e48247c73
     # @schema skipProperties:true;additionalProperties:true
     # -- Resource requests and limits
     resources:
@@ -672,8 +741,13 @@ mcpServer:
       registry: ""
       # -- Docker image repository
       repository: projectsveltos/mcp-server
+<<<<<<< HEAD
       tag: v1.18.0
       digest: sha256:349d9fd4f2654a69ff1151c12b03057f05a877059a05d58a98463fcd775e6e94
+=======
+      tag: v1.19.0
+      digest: sha256:675d1116fde6b87388177dd3b547692b44bb85bf2ee22ac3e4b6147552e0f60d
+>>>>>>> f1f8c52f259c2dd969b5e43e30dd6e8e48247c73
     # @schema skipProperties:true;additionalProperties:true
     # -- Resource requests and limits
     resources:
@@ -717,9 +791,11 @@ prometheus:
     tlsConfig:
       insecureSkipVerify: true
 agent:
+  # -- Set to false to not deploy sveltos-agent. The classifier-manager, addon-controller and shard-controller are started with the disable-sveltos-agent flag set, and event-manager and healthcheck-manager are not deployed since they only work with sveltos-agent. Classifier, EventSource/EventTrigger, HealthCheck/ClusterHealthCheck and the reloader feature of ClusterProfile/Profile do not work. Turning it off does not remove a sveltos-agent that is already deployed.
+  enabled: true
   managementCluster: false
 telemetry:
-  disabled: true
+  disabled: false
 defaultClassifier:
   annotations: {}
   labels: {}

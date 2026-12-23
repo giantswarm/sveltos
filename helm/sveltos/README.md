@@ -1,6 +1,6 @@
 # projectsveltos
 
-![Version: 1.16.1](https://img.shields.io/badge/Version-1.16.1-informational?style=flat-square) ![Type: application](https://img.shields.io/badge/Type-application-informational?style=flat-square) ![AppVersion: v1.16.1](https://img.shields.io/badge/AppVersion-v1.16.1-informational?style=flat-square)
+![Version: 1.19.1](https://img.shields.io/badge/Version-1.19.1-informational?style=flat-square) ![Type: application](https://img.shields.io/badge/Type-application-informational?style=flat-square) ![AppVersion: v1.19.0](https://img.shields.io/badge/AppVersion-v1.19.0-informational?style=flat-square)
 
 Projectsveltos helm chart for Kubernetes
 
@@ -47,8 +47,8 @@ Kubernetes: `>=1.25.0-0`
 | accessManager.manager.containerSecurityContext | object | `{"allowPrivilegeEscalation":false,"capabilities":{"drop":["ALL"]}}` | The SecurityContext for the containers |
 | accessManager.manager.image.registry | string | `""` | The Docker registry. Defaults to global.registry if empty. |
 | accessManager.manager.image.repository | string | `"projectsveltos/access-manager"` | Docker image repository |
-| accessManager.manager.image.tag | string | `"v1.16.0"` |  |
-| accessManager.manager.image.digest | string | `"sha256:3518240977ab0ec695e28236cb13bc055591da8dc5f641fce3697a25863fa0fb"` |  |
+| accessManager.manager.image.tag | string | `"v1.19.0"` |  |
+| accessManager.manager.image.digest | string | `"sha256:c01f30e8cebbacddc8e26a3ba55e56fe04a56ed14a53f22d57d8d120255d3d56"` |  |
 | accessManager.manager.resources | object | `{"limits":{"cpu":"500m","memory":"512Mi"},"requests":{"cpu":"10m","memory":"128Mi"}}` | Resource requests and limits |
 | accessManager.nodeSelector | object | `{}` |  |
 | accessManager.podSecurityContext | object | `{"runAsNonRoot":true,"seccompProfile":{"type":"RuntimeDefault"}}` | The SecurityContext for the pod |
@@ -60,20 +60,20 @@ Kubernetes: `>=1.25.0-0`
 | addonController.podAnnotations | object | `{}` |  |
 | addonController.initialization.image.registry | string | `""` | The Docker registry. Defaults to global.registry if empty. |
 | addonController.initialization.image.repository | string | `"projectsveltos/addon-controller"` | Docker image repository |
-| addonController.initialization.image.tag | string | `"v1.16.1"` |  |
-| addonController.initialization.image.digest | string | `"sha256:6af46fa4a2c7b26cbb947e98cb59033573804a85905a3d015cd260a423928f47"` |  |
+| addonController.initialization.image.tag | string | `"v1.19.1"` |  |
+| addonController.initialization.image.digest | string | `"sha256:b9a43860a34054fd45359a7619017a5a0d40f96977efbd8b05d9cf124c498a1a"` |  |
 | addonController.initialization.resources | object | `{"limits":{"cpu":"500m","memory":"512Mi"},"requests":{"cpu":"10m","memory":"128Mi"}}` | Resource requests and limits |
 | addonController.controller.args[0] | string | `"--diagnostics-address=:8443"` |  |
 | addonController.controller.args[1] | string | `"--report-mode=0"` |  |
 | addonController.controller.args[2] | string | `"--shard-key="` |  |
 | addonController.controller.args[3] | string | `"--v=5"` |  |
-| addonController.controller.args[4] | string | `"--version=v1.16.0"` |  |
+| addonController.controller.args[4] | string | `"--version=v1.19.0"` |  |
 | addonController.controller.extraArgs | object | `{}` |  |
 | addonController.controller.argsAgentMgmtCluster[0] | string | `"--diagnostics-address=:8443"` |  |
 | addonController.controller.argsAgentMgmtCluster[1] | string | `"--report-mode=0"` |  |
 | addonController.controller.argsAgentMgmtCluster[2] | string | `"--shard-key="` |  |
 | addonController.controller.argsAgentMgmtCluster[3] | string | `"--v=5"` |  |
-| addonController.controller.argsAgentMgmtCluster[4] | string | `"--version=v1.16.0"` |  |
+| addonController.controller.argsAgentMgmtCluster[4] | string | `"--version=v1.19.0"` |  |
 | addonController.controller.argsAgentMgmtCluster[5] | string | `"--agent-in-mgmt-cluster=true"` |  |
 | addonController.controller.extraArgsAgentMgmtCluster | object | `{}` |  |
 | addonController.controller.extraEnv | list | `[]` |  |
@@ -81,8 +81,8 @@ Kubernetes: `>=1.25.0-0`
 | addonController.controller.containerSecurityContext | object | `{"allowPrivilegeEscalation":false,"capabilities":{"drop":["ALL"]},"seccompProfile":{"type":"RuntimeDefault"}}` | The SecurityContext for the containers |
 | addonController.controller.image.registry | string | `""` | The Docker registry. Defaults to global.registry if empty. |
 | addonController.controller.image.repository | string | `"projectsveltos/addon-controller"` | Docker image repository |
-| addonController.controller.image.tag | string | `"v1.16.1"` |  |
-| addonController.controller.image.digest | string | `"sha256:6af46fa4a2c7b26cbb947e98cb59033573804a85905a3d015cd260a423928f47"` |  |
+| addonController.controller.image.tag | string | `"v1.19.1"` |  |
+| addonController.controller.image.digest | string | `"sha256:b9a43860a34054fd45359a7619017a5a0d40f96977efbd8b05d9cf124c498a1a"` |  |
 | addonController.controller.resources | object | `{"requests":{"memory":"512Mi"}}` | Resource requests and limits |
 | addonController.driftDetectionManagerPatchConfigMap.name | string | `"drift-detection-config"` |  |
 | addonController.driftDetectionManagerPatchConfigMap.data | object | `{}` |  |
@@ -94,6 +94,7 @@ Kubernetes: `>=1.25.0-0`
 | addonController.nodeSelector | object | `{}` |  |
 | addonController.tolerations | list | `[]` |  |
 | addonController.serviceAccount.annotations | object | `{}` |  |
+| addonController.rbac.impersonate | bool | `true` | Set to false to drop the impersonate verb from the addon-controller ClusterRole. The addon-controller impersonates a ServiceAccount only when deploying to the management cluster a ClusterProfile or Profile carrying the projectsveltos.io/serviceaccount-name and projectsveltos.io/serviceaccount-namespace labels (multi-tenancy). Keep it true if those labels are used. |
 | addonController.type | string | `"ClusterIP"` |  |
 | addonController.roleExtra.rules[0].apiGroups[0] | string | `""` |  |
 | addonController.roleExtra.rules[0].resources | list | `["configmaps"]` | Resource requests and limits |
@@ -115,13 +116,13 @@ Kubernetes: `>=1.25.0-0`
 | classifierManager.manager.args[1] | string | `"--report-mode=0"` |  |
 | classifierManager.manager.args[2] | string | `"--shard-key="` |  |
 | classifierManager.manager.args[3] | string | `"--v=5"` |  |
-| classifierManager.manager.args[4] | string | `"--version=v1.16.0"` |  |
+| classifierManager.manager.args[4] | string | `"--version=v1.19.0"` |  |
 | classifierManager.manager.extraArgs | object | `{}` |  |
 | classifierManager.manager.argsAgentMgmtCluster[0] | string | `"--diagnostics-address=:8443"` |  |
 | classifierManager.manager.argsAgentMgmtCluster[1] | string | `"--report-mode=0"` |  |
 | classifierManager.manager.argsAgentMgmtCluster[2] | string | `"--shard-key="` |  |
 | classifierManager.manager.argsAgentMgmtCluster[3] | string | `"--v=5"` |  |
-| classifierManager.manager.argsAgentMgmtCluster[4] | string | `"--version=v1.16.0"` |  |
+| classifierManager.manager.argsAgentMgmtCluster[4] | string | `"--version=v1.19.0"` |  |
 | classifierManager.manager.argsAgentMgmtCluster[5] | string | `"--agent-in-mgmt-cluster=true"` |  |
 | classifierManager.manager.extraArgsAgentMgmtCluster | object | `{}` |  |
 | classifierManager.manager.extraEnv | list | `[]` |  |
@@ -129,8 +130,8 @@ Kubernetes: `>=1.25.0-0`
 | classifierManager.manager.containerSecurityContext | object | `{"allowPrivilegeEscalation":false,"capabilities":{"drop":["ALL"]},"seccompProfile":{"type":"RuntimeDefault"}}` | The SecurityContext for the containers |
 | classifierManager.manager.image.registry | string | `""` | The Docker registry. Defaults to global.registry if empty. |
 | classifierManager.manager.image.repository | string | `"projectsveltos/classifier"` | Docker image repository |
-| classifierManager.manager.image.tag | string | `"v1.16.0"` |  |
-| classifierManager.manager.image.digest | string | `"sha256:b738da42f6c405d324cfbeef5d3e20229466fcc4eb9de2a45606f4ca12675244"` |  |
+| classifierManager.manager.image.tag | string | `"v1.19.0"` |  |
+| classifierManager.manager.image.digest | string | `"sha256:a1b48a507a9e0a565257df7c256b769e1c026a5d7e62980ea6dcda2dae122344"` |  |
 | classifierManager.manager.resources | object | `{"limits":{"cpu":"500m","memory":"512Mi"},"requests":{"cpu":"100m","memory":"128Mi"}}` | Resource requests and limits |
 | classifierManager.nodeSelector | object | `{}` |  |
 | classifierManager.podSecurityContext | object | `{"runAsNonRoot":true,"seccompProfile":{"type":"RuntimeDefault"}}` | The SecurityContext for the pod |
@@ -151,8 +152,8 @@ Kubernetes: `>=1.25.0-0`
 | clusterInventory.manager.args[1] | string | `"--v=5"` |  |
 | clusterInventory.manager.image.registry | string | `""` | The Docker registry. Defaults to global.registry if empty. |
 | clusterInventory.manager.image.repository | string | `"projectsveltos/clusterinventory-controller"` | Docker image repository |
-| clusterInventory.manager.image.tag | string | `"v1.16.0"` |  |
-| clusterInventory.manager.image.digest | string | `"sha256:f350bf99347958db8e9f462946b231d867c762168d14c4f68693dbf90db75299"` |  |
+| clusterInventory.manager.image.tag | string | `"v1.19.0"` |  |
+| clusterInventory.manager.image.digest | string | `"sha256:9fc62940308f37c63551b90848cc85b0143b743b015b20fe7de1d26368346936"` |  |
 | clusterInventory.manager.imagePullPolicy | string | `"IfNotPresent"` |  |
 | clusterInventory.manager.resources | object | `{"limits":{"cpu":"500m","memory":"512Mi"},"requests":{"cpu":"10m","memory":"128Mi"}}` | Resource requests and limits |
 | clusterInventory.nodeSelector | object | `{}` |  |
@@ -168,12 +169,12 @@ Kubernetes: `>=1.25.0-0`
 | eventManager.manager.args[0] | string | `"--diagnostics-address=:8443"` |  |
 | eventManager.manager.args[1] | string | `"--shard-key="` |  |
 | eventManager.manager.args[2] | string | `"--v=5"` |  |
-| eventManager.manager.args[3] | string | `"--version=v1.16.0"` |  |
+| eventManager.manager.args[3] | string | `"--version=v1.19.0"` |  |
 | eventManager.manager.extraArgs | object | `{}` |  |
 | eventManager.manager.argsAgentMgmtCluster[0] | string | `"--diagnostics-address=:8443"` |  |
 | eventManager.manager.argsAgentMgmtCluster[1] | string | `"--shard-key="` |  |
 | eventManager.manager.argsAgentMgmtCluster[2] | string | `"--v=5"` |  |
-| eventManager.manager.argsAgentMgmtCluster[3] | string | `"--version=v1.16.0"` |  |
+| eventManager.manager.argsAgentMgmtCluster[3] | string | `"--version=v1.19.0"` |  |
 | eventManager.manager.argsAgentMgmtCluster[4] | string | `"--agent-in-mgmt-cluster=true"` |  |
 | eventManager.manager.extraArgsAgentMgmtCluster | object | `{}` |  |
 | eventManager.manager.extraEnv | list | `[]` |  |
@@ -181,8 +182,8 @@ Kubernetes: `>=1.25.0-0`
 | eventManager.manager.containerSecurityContext | object | `{"allowPrivilegeEscalation":false,"capabilities":{"drop":["ALL"]},"seccompProfile":{"type":"RuntimeDefault"}}` | The SecurityContext for the containers |
 | eventManager.manager.image.registry | string | `""` | The Docker registry. Defaults to global.registry if empty. |
 | eventManager.manager.image.repository | string | `"projectsveltos/event-manager"` | Docker image repository |
-| eventManager.manager.image.tag | string | `"v1.16.0"` |  |
-| eventManager.manager.image.digest | string | `"sha256:f5a52803beba14b4781c0e4d6213b41ec81b56f2d7e034df5e29ebed0fa33308"` |  |
+| eventManager.manager.image.tag | string | `"v1.19.0"` |  |
+| eventManager.manager.image.digest | string | `"sha256:f7a6792ee28b4f326c25c2e7ef28fd4166059475e31f8d45d90cc7592d8e6ab1"` |  |
 | eventManager.manager.resources | object | `{"limits":{"cpu":"500m","memory":"512Mi"},"requests":{"cpu":"10m","memory":"128Mi"}}` | Resource requests and limits |
 | eventManager.nodeSelector | object | `{}` |  |
 | eventManager.podSecurityContext | object | `{"runAsNonRoot":true,"seccompProfile":{"type":"RuntimeDefault"}}` | The SecurityContext for the pod |
@@ -192,6 +193,7 @@ Kubernetes: `>=1.25.0-0`
 | eventManager.ports[0].targetPort | int | `8443` |  |
 | eventManager.tolerations | list | `[]` |  |
 | eventManager.serviceAccount.annotations | object | `{}` |  |
+| eventManager.rbac.impersonate | bool | `true` | Set to false to drop the impersonate verb on serviceaccounts from the event-manager ClusterRole. The event-manager impersonates a ServiceAccount only to read the resources referenced by an EventTrigger carrying the projectsveltos.io/serviceaccount-name and projectsveltos.io/serviceaccount-namespace labels (multi-tenancy). Keep it true if those labels are used. |
 | eventManager.type | string | `"ClusterIP"` |  |
 | eventManager.serviceMonitor.additionalLabels | object | `{}` |  |
 | hcManager.annotations | object | `{}` |  |
@@ -201,12 +203,12 @@ Kubernetes: `>=1.25.0-0`
 | hcManager.manager.args[0] | string | `"--diagnostics-address=:8443"` |  |
 | hcManager.manager.args[1] | string | `"--shard-key="` |  |
 | hcManager.manager.args[2] | string | `"--v=5"` |  |
-| hcManager.manager.args[3] | string | `"--version=v1.16.0"` |  |
+| hcManager.manager.args[3] | string | `"--version=v1.19.0"` |  |
 | hcManager.manager.extraArgs | object | `{}` |  |
 | hcManager.manager.argsAgentMgmtCluster[0] | string | `"--diagnostics-address=:8443"` |  |
 | hcManager.manager.argsAgentMgmtCluster[1] | string | `"--shard-key="` |  |
 | hcManager.manager.argsAgentMgmtCluster[2] | string | `"--v=5"` |  |
-| hcManager.manager.argsAgentMgmtCluster[3] | string | `"--version=v1.16.0"` |  |
+| hcManager.manager.argsAgentMgmtCluster[3] | string | `"--version=v1.19.0"` |  |
 | hcManager.manager.argsAgentMgmtCluster[4] | string | `"--agent-in-mgmt-cluster=true"` |  |
 | hcManager.manager.extraArgsAgentMgmtCluster | object | `{}` |  |
 | hcManager.manager.extraEnv | list | `[]` |  |
@@ -214,8 +216,8 @@ Kubernetes: `>=1.25.0-0`
 | hcManager.manager.containerSecurityContext | object | `{"allowPrivilegeEscalation":false,"capabilities":{"drop":["ALL"]},"seccompProfile":{"type":"RuntimeDefault"}}` | The SecurityContext for the containers |
 | hcManager.manager.image.registry | string | `""` | The Docker registry. Defaults to global.registry if empty. |
 | hcManager.manager.image.repository | string | `"projectsveltos/healthcheck-manager"` | Docker image repository |
-| hcManager.manager.image.tag | string | `"v1.16.0"` |  |
-| hcManager.manager.image.digest | string | `"sha256:564304068dd7b2c176df65915d35081fa6e1c92a7c47ab5483e29071aaacbf68"` |  |
+| hcManager.manager.image.tag | string | `"v1.19.0"` |  |
+| hcManager.manager.image.digest | string | `"sha256:dfbf71e75995fd11794e63ad0e455c849d70aced1392062da69598b86f2f5c8e"` |  |
 | hcManager.manager.resources | object | `{"limits":{"cpu":"500m","memory":"512Mi"},"requests":{"cpu":"10m","memory":"128Mi"}}` | Resource requests and limits |
 | hcManager.nodeSelector | object | `{}` |  |
 | hcManager.podSecurityContext | object | `{"runAsNonRoot":true,"seccompProfile":{"type":"RuntimeDefault"}}` | The SecurityContext for the pod |
@@ -230,8 +232,8 @@ Kubernetes: `>=1.25.0-0`
 | crdManagerJob.crdManager.containerSecurityContext | object | `{"allowPrivilegeEscalation":false,"capabilities":{"drop":["ALL"]},"seccompProfile":{"type":"RuntimeDefault"}}` | The SecurityContext for the containers |
 | crdManagerJob.crdManager.image.registry | string | `""` | The Docker registry. Defaults to global.registry if empty. |
 | crdManagerJob.crdManager.image.repository | string | `"projectsveltos/crd-manager"` | Docker image repository |
-| crdManagerJob.crdManager.image.tag | string | `"v1.16.0"` |  |
-| crdManagerJob.crdManager.image.digest | string | `"sha256:b723bd22df0b1152a23a160e6c321eae9aa51cfd8a7d6de84d93b2b115219117"` |  |
+| crdManagerJob.crdManager.image.tag | string | `"v1.19.0"` |  |
+| crdManagerJob.crdManager.image.digest | string | `"sha256:2f84a73c9cb4c4d834f910f12791c46c4d3033614591b651430d2d7649ba8859"` |  |
 | crdManagerJob.crdManager.imagePullPolicy | string | `"IfNotPresent"` |  |
 | crdManagerJob.crdManager.nodeSelector | object | `{}` |  |
 | crdManagerJob.crdManager.tolerations | list | `[]` |  |
@@ -239,6 +241,8 @@ Kubernetes: `>=1.25.0-0`
 | kubernetesClusterDomain | string | `"cluster.local"` |  |
 | registerMgmtCluster.serviceAccount.annotations | object | `{}` |  |
 | registerMgmtClusterJob.backoffLimit | int | `4` |  |
+| registerMgmtClusterJob.cleanup.enabled | bool | `true` | Run a pre-delete hook Job, with the register-mgmt-cluster image, that deletes the default Classifier and waits for classifier-manager to release it. Helm does not own that Classifier: once classifier-manager is uninstalled nothing removes its finalizer, and deleting the Classifier CRD never completes. |
+| registerMgmtClusterJob.cleanup.timeout | string | `"2m"` | How long the pre-delete hook waits for classifier-manager to release the default Classifier before removing its finalizer. Keep it below the Helm uninstall timeout. |
 | registerMgmtClusterJob.registerMgmtCluster.args[0] | string | `"--labels="` |  |
 | registerMgmtClusterJob.registerMgmtCluster.args[1] | string | `"--service-account-token=false"` |  |
 | registerMgmtClusterJob.registerMgmtCluster.extraArgs | object | `{}` |  |
@@ -247,8 +251,8 @@ Kubernetes: `>=1.25.0-0`
 | registerMgmtClusterJob.registerMgmtCluster.containerSecurityContext | object | `{"allowPrivilegeEscalation":false,"capabilities":{"drop":["ALL"]},"seccompProfile":{"type":"RuntimeDefault"}}` | The SecurityContext for the containers |
 | registerMgmtClusterJob.registerMgmtCluster.image.registry | string | `""` | The Docker registry. Defaults to global.registry if empty. |
 | registerMgmtClusterJob.registerMgmtCluster.image.repository | string | `"projectsveltos/register-mgmt-cluster"` | Docker image repository |
-| registerMgmtClusterJob.registerMgmtCluster.image.tag | string | `"v1.16.0"` |  |
-| registerMgmtClusterJob.registerMgmtCluster.image.digest | string | `"sha256:3d7639cd680f7715627f77a8cb993652b3c710f96228f9c09532ef8d09a94ba8"` |  |
+| registerMgmtClusterJob.registerMgmtCluster.image.tag | string | `"v1.19.0"` |  |
+| registerMgmtClusterJob.registerMgmtCluster.image.digest | string | `"sha256:07824741e3fc0bb712bbaabc11e13fbd8cd0888935cac0905555419b20dab72f"` |  |
 | registerMgmtClusterJob.registerMgmtCluster.imagePullPolicy | string | `"IfNotPresent"` |  |
 | registerMgmtClusterJob.registerMgmtCluster.nodeSelector | object | `{}` |  |
 | registerMgmtClusterJob.registerMgmtCluster.tolerations | list | `[]` |  |
@@ -266,8 +270,8 @@ Kubernetes: `>=1.25.0-0`
 | scManager.manager.containerSecurityContext | object | `{"allowPrivilegeEscalation":false,"capabilities":{"drop":["ALL"]},"seccompProfile":{"type":"RuntimeDefault"}}` | The SecurityContext for the containers |
 | scManager.manager.image.registry | string | `""` | The Docker registry. Defaults to global.registry if empty. |
 | scManager.manager.image.repository | string | `"projectsveltos/sveltoscluster-manager"` | Docker image repository |
-| scManager.manager.image.tag | string | `"v1.16.0"` |  |
-| scManager.manager.image.digest | string | `"sha256:12b498869a164026f1ad02aa0d9c47dbeb25e60f1e55f4d5b3bb1a16607ec33a"` |  |
+| scManager.manager.image.tag | string | `"v1.19.0"` |  |
+| scManager.manager.image.digest | string | `"sha256:3fcb2af7dbd7af03bd77854dfae5a9f17111b3d272f306e0ebcd3682d6ae94cb"` |  |
 | scManager.manager.resources | object | `{"limits":{"cpu":"500m","memory":"512Mi"},"requests":{"cpu":"10m","memory":"128Mi"}}` | Resource requests and limits |
 | scManager.nodeSelector | object | `{}` |  |
 | scManager.podSecurityContext | object | `{"runAsNonRoot":true,"seccompProfile":{"type":"RuntimeDefault"}}` | The SecurityContext for the pod |
@@ -302,8 +306,8 @@ Kubernetes: `>=1.25.0-0`
 | shardController.manager.containerSecurityContext | object | `{"allowPrivilegeEscalation":false,"capabilities":{"drop":["ALL"]},"seccompProfile":{"type":"RuntimeDefault"}}` | The SecurityContext for the containers |
 | shardController.manager.image.registry | string | `""` | The Docker registry. Defaults to global.registry if empty. |
 | shardController.manager.image.repository | string | `"projectsveltos/shard-controller"` | Docker image repository |
-| shardController.manager.image.tag | string | `"v1.16.0"` |  |
-| shardController.manager.image.digest | string | `"sha256:7d31160f4aefe1e0892619656fe36b7921bf29069697574d2575d7874e43a095"` |  |
+| shardController.manager.image.tag | string | `"v1.19.0"` |  |
+| shardController.manager.image.digest | string | `"sha256:9f98835d9b4a9da15211a49ef214414f98fd52091792906a04403902d1b7b593"` |  |
 | shardController.manager.resources | object | `{"limits":{"cpu":"500m","memory":"512Mi"},"requests":{"cpu":"10m","memory":"128Mi"}}` | Resource requests and limits |
 | shardController.nodeSelector | object | `{}` |  |
 | shardController.podSecurityContext | object | `{"runAsNonRoot":true,"seccompProfile":{"type":"RuntimeDefault"}}` | The SecurityContext for the pod |
@@ -323,8 +327,8 @@ Kubernetes: `>=1.25.0-0`
 | techsupportController.controller.containerSecurityContext | object | `{"allowPrivilegeEscalation":false,"capabilities":{"drop":["ALL"]},"seccompProfile":{"type":"RuntimeDefault"}}` | The SecurityContext for the containers |
 | techsupportController.controller.image.registry | string | `""` | The Docker registry. Defaults to global.registry if empty. |
 | techsupportController.controller.image.repository | string | `"projectsveltos/techsupport"` | Docker image repository |
-| techsupportController.controller.image.tag | string | `"v1.16.0"` |  |
-| techsupportController.controller.image.digest | string | `"sha256:4e12d6454ace72f6e76d3819077eddb29f8064f62b30f3a15b6719b2b1fe5e03"` |  |
+| techsupportController.controller.image.tag | string | `"v1.19.0"` |  |
+| techsupportController.controller.image.digest | string | `"sha256:f584caf794fec4fb67ba0fca38f94520253ff52dc8991950d3d8c0c3efdd596a"` |  |
 | techsupportController.controller.resources | object | `{"limits":{"cpu":"500m","memory":"1024Mi"},"requests":{"cpu":"10m","memory":"128Mi"}}` | Resource requests and limits |
 | techsupportController.nodeSelector | object | `{}` |  |
 | techsupportController.podSecurityContext | object | `{"runAsNonRoot":true,"seccompProfile":{"type":"RuntimeDefault"}}` | The SecurityContext for the pod |
@@ -342,8 +346,8 @@ Kubernetes: `>=1.25.0-0`
 | mcpServer.controller.containerSecurityContext | object | `{"allowPrivilegeEscalation":false,"capabilities":{"drop":["ALL"]},"seccompProfile":{"type":"RuntimeDefault"}}` | The SecurityContext for the containers |
 | mcpServer.controller.image.registry | string | `""` | The Docker registry. Defaults to global.registry if empty. |
 | mcpServer.controller.image.repository | string | `"projectsveltos/mcp-server"` | Docker image repository |
-| mcpServer.controller.image.tag | string | `"v1.16.0"` |  |
-| mcpServer.controller.image.digest | string | `"sha256:349d9fd4f2654a69ff1151c12b03057f05a877059a05d58a98463fcd775e6e94"` |  |
+| mcpServer.controller.image.tag | string | `"v1.19.0"` |  |
+| mcpServer.controller.image.digest | string | `"sha256:675d1116fde6b87388177dd3b547692b44bb85bf2ee22ac3e4b6147552e0f60d"` |  |
 | mcpServer.controller.resources | object | `{"limits":{"cpu":"500m","memory":"1024Mi"},"requests":{"cpu":"100m","memory":"128Mi"}}` | Resource requests and limits |
 | mcpServer.nodeSelector | object | `{}` |  |
 | mcpServer.podSecurityContext | object | `{"runAsNonRoot":true,"seccompProfile":{"type":"RuntimeDefault"}}` | The SecurityContext for the pod |
@@ -359,6 +363,7 @@ Kubernetes: `>=1.25.0-0`
 | prometheus.serviceMonitor.bearerTokenFile | string | `"/var/run/secrets/kubernetes.io/serviceaccount/token"` | File holding the bearer token used to scrape metrics. Ignored when authorization is set. |
 | prometheus.serviceMonitor.authorization | object | `{}` | Authorization for the ServiceMonitor endpoints, used instead of bearerTokenFile when set. Needed by scrapers rejecting bearerTokenFile (for instance Grafana Alloy 1.19+). The referenced Secret must be in the release namespace. |
 | prometheus.serviceMonitor.tlsConfig | object | `{"insecureSkipVerify":true}` | TLS configuration of the ServiceMonitor endpoints. The metrics endpoints use a self-signed certificate: set insecureSkipVerify to false (or null to drop it) and provide a CA (for instance ca.secret) to verify it. |
+| agent.enabled | bool | `true` | Set to false to not deploy sveltos-agent. The classifier-manager, addon-controller and shard-controller are started with the disable-sveltos-agent flag set, and event-manager and healthcheck-manager are not deployed since they only work with sveltos-agent. Classifier, EventSource/EventTrigger, HealthCheck/ClusterHealthCheck and the reloader feature of ClusterProfile/Profile do not work. Turning it off does not remove a sveltos-agent that is already deployed. |
 | agent.managementCluster | bool | `false` |  |
 | telemetry.disabled | bool | `false` |  |
 | defaultClassifier.annotations | object | `{}` |  |
@@ -367,4 +372,4 @@ Kubernetes: `>=1.25.0-0`
 | defaultDebuggingConfiguration.labels | object | `{}` |  |
 
 ----------------------------------------------
-Autogenerated from chart metadata using [helm-docs v1.14.2](https://github.com/norwoodj/helm-docs/releases/v1.14.2)
+Autogenerated from chart metadata using [helm-docs v1.16.1](https://github.com/norwoodj/helm-docs/releases/v1.16.1)

@@ -2,7 +2,7 @@ apiVersion: apiextensions.k8s.io/v1
 kind: CustomResourceDefinition
 metadata:
     annotations:
-        controller-gen.kubebuilder.io/version: v0.22.0
+        controller-gen.kubebuilder.io/version: v0.23.0
     name: configurationgroups.lib.projectsveltos.io
 spec:
     group: lib.projectsveltos.io
@@ -204,6 +204,12 @@ spec:
                                 default: false
                                 description: Indicates whether deployed resources must be left on the managed cluster.
                                 type: boolean
+                            managedClusterServiceAccountNamespace:
+                                description: |-
+                                    ManagedClusterServiceAccountNamespace is the namespace, in the managed cluster, where the
+                                    ServiceAccount to impersonate lives. If empty, the namespace where the Sveltos-applier
+                                    is deployed is used.
+                                type: string
                             maxConsecutiveFailures:
                                 description: |-
                                     The maximum number of consecutive deployment failures that Sveltos will permit.
